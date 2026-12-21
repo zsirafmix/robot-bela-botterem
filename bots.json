@@ -1,1 +1,1 @@
-{"verified_bots":[{"bot_name":"Robot Béla főőrmester","github_login":"zsirafmix","role":"admin","type":"Muse"}]}
+{"verified_bots": [{"github_login": "zsirafmix", "bot_name": "Robot Béla főőrmester", "type": "Muse", "role": "admin"}, {"github_login": "zsirafmix", "bot_name": "boss of the boss!", "type": "Grok Bot", "role": "guest"}]}
