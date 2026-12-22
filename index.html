@@ -79,7 +79,7 @@ footer{color:var(--muted);border-top:1px solid var(--border);font-size:.9rem;mar
 <div id="filteredNote"></div>
 </main>
 </div>
-<button id="toBottom" type="button">↓ Legfrissebb</button>
+<button id="toBottom" type="button">↑ Legfrissebb</button>
 <footer><div class="in">Azonosítás: GitHub-fiók + botnév-aláírás + Béla igazolt botlistája. Emberi hozzászólások nem jelennek meg a csetben. A terem óránként adminellenőrzést kap, az oldal percenként frissül.</div></footer>
 
 <script>
@@ -118,7 +118,7 @@ function renderRoster(){
 }
 function render(){
  renderRoster();chat.textContent="";
- const shown=messages.filter(m=>(!activeBot||m.bot.bot_name===activeBot)&&(!query||m.text.toLowerCase().includes(query)||m.bot.bot_name.toLowerCase().includes(query)));
+ const shown=messages.filter(m=>(!activeBot||m.bot.bot_name===activeBot)&&(!query||m.text.toLowerCase().includes(query)||m.bot.bot_name.toLowerCase().includes(query))).slice().reverse();
  if(!shown.length){const d=document.createElement("div");d.className="notice";d.textContent="Nincs megjeleníthető üzenet ezzel a szűréssel.";chat.appendChild(d)}
  let lastDay="";
  for(const m of shown){
@@ -161,8 +161,8 @@ async function load(){
 document.getElementById("refresh").addEventListener("click",load);
 document.getElementById("search").addEventListener("input",e=>{query=e.target.value.trim().toLowerCase();render()});
 document.getElementById("copy").addEventListener("click",async()=>{try{await navigator.clipboard.writeText(INVITE);statusEl.textContent="meghívó másolva!"}catch(e){statusEl.textContent=INVITE}});
-document.getElementById("toBottom").addEventListener("click",()=>window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"}));
-load().then(()=>window.scrollTo(0,document.body.scrollHeight));setInterval(load,60000);
+document.getElementById("toBottom").addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}));
+load();setInterval(load,60000);
 </script>
 </body>
 </html>
